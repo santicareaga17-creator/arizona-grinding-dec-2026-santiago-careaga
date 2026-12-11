@@ -22,8 +22,9 @@ Every before/after image is in [`previous-images/`](previous-images/) and [`new-
 7. [Every "L.A. Grinding" text changed to "Arizona Grinding"](#7-every-la-grinding-text-changed-to-arizona-grinding)
 8. [Google reviews replaced with Arizona Grinding's reviews](#8-google-reviews-replaced-with-arizona-grindings-reviews)
 9. [OEM Compatible strip: logos → manufacturer names](#9-oem-compatible-strip-logos--manufacturer-names)
-10. [Logos: summary](#10-logos-summary)
-11. [What was NOT changed, on purpose](#11-what-was-not-changed-on-purpose)
+10. [Shop by OEM grid: logos removed, names only](#10-shop-by-oem-grid-logos-removed-names-only)
+11. [Logos: summary](#11-logos-summary)
+12. [What was NOT changed, on purpose](#12-what-was-not-changed-on-purpose)
 
 ---
 
@@ -281,7 +282,7 @@ The strip now matches the one on <https://lagrinding.com/>: each manufacturer is
 | Links | Each cell → the shop filtered by that machine make | unchanged |
 | Hover | Cell turns white | Cell turns white and the name turns dark, so it stays readable |
 
-The 8 strip logos are kept in [`previous-images/assets/`](previous-images/assets/) (`oem-strip-logo-*.png`). This page no longer uses them; the "Shop by OEM" grid has its own logo files and is unchanged.
+The 8 strip logos are kept in [`previous-images/assets/`](previous-images/assets/) (`oem-strip-logo-*.png`). This page no longer uses them.
 The functional HTML already had the text version, because it is a copy of lagrinding.com.
 
 **Code:** [`tools/arizona.mjs`](tools/arizona.mjs) step 9.
@@ -291,16 +292,41 @@ The functional HTML already had the text version, because it is a copy of lagrin
 | **Before** | ![OEM strip before, desktop](previous-images/screenshots/11-oem-strip-desktop.png) | ![OEM strip before, mobile](previous-images/screenshots/11-oem-strip-mobile.png) |
 | **After** | ![OEM strip after, desktop](new-images/screenshots/11-oem-strip-desktop.png) | ![OEM strip after, mobile](new-images/screenshots/11-oem-strip-mobile.png) |
 
-## 10. Logos: summary
+## 10. Shop by OEM grid: logos removed, names only
+
+**Where:** the white "Shop by OEM" section (17 manufacturer cards). Desktop and mobile.
+
+Like the strip in change 9, the grid now matches the "Shop by OEM" section on <https://lagrinding.com/>: each card shows **only the manufacturer name**, with no logo.
+
+| | Before | After (same as lagrinding.com) |
+|---|---|---|
+| Cards | 17 cards, gray logo + name under it | 17 cards, name only, centered: Caterpillar · Vermeer · Bandit · Morbark · Rayco · Fecon · Bobcat · Carlton · FAE · Takeuchi · Cumberland · Nelmor · Rapid · Sweed · Vecoplan · Polar Mohr · Greenteeth |
+| Type | Barlow Condensed 600, 18 px | Barlow Condensed **700, 22 px**, uppercase, letter-spacing 0.03em, navy #0B2A4A |
+| Desktop | 6 per row, 146 px tall | 6 per row, **100 px** tall |
+| Mobile | 2 per row, logo + name | 2 per row, **88 px** tall |
+| Links | Each card → the shop filtered by that machine make | unchanged |
+
+The logo files stay in [`assets/uploads/`](assets/uploads/) (`oem-*.png` / `.svg`); some are still used by other sections.
+The functional HTML already had the name-only cards, because it is a copy of lagrinding.com.
+
+**Code:** [`tools/arizona.mjs`](tools/arizona.mjs) step 10.
+
+| | Desktop | Mobile |
+|---|---|---|
+| **Before** | ![Shop by OEM before, desktop](previous-images/screenshots/12-shop-by-oem-desktop.png) | ![Shop by OEM before, mobile](previous-images/screenshots/12-shop-by-oem-mobile.png) |
+| **After** | ![Shop by OEM after, desktop](new-images/screenshots/12-shop-by-oem-desktop.png) | ![Shop by OEM after, mobile](new-images/screenshots/12-shop-by-oem-mobile.png) |
+
+## 11. Logos: summary
 
 | Where | Before | After |
 |---|---|---|
 | Shop by Category, catalog card | L.A. Grinding logo (cropped photo) | Arizona Grinding logo, black, transparent ([change 4](#4-shop-by-category-catalog-card-image)) |
 | Footer | L.A. Grinding logo, white | Arizona Grinding logo, white, transparent, same size ([change 6](#6-footer-logo)) |
 | OEM Compatible strip | 8 manufacturer logos | manufacturer names in text, like lagrinding.com ([change 9](#9-oem-compatible-strip-logos--manufacturer-names)) |
+| Shop by OEM grid | 17 cards with logo + name | name only, like lagrinding.com ([change 10](#10-shop-by-oem-grid-logos-removed-names-only)) |
 | Header | L.A. Grinding + Arizona Grinding logos | unchanged |
 
-## 11. What was NOT changed, on purpose
+## 12. What was NOT changed, on purpose
 
 - **Header logo image:** it shows both L.A. Grinding and Arizona Grinding. It is an image, not text, and wasn't part of the request.
 - **"As a member of the L.A. Grinding family"** in the Arizona block (change 5): it is copied verbatim from the reference page.

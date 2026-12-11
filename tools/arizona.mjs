@@ -10,7 +10,8 @@
  *  7. Visible "L.A. Grinding" texts -> "Arizona Grinding" (customer reviews and the Arizona blocks keep theirs).
  *  8. Review cards -> the Arizona Grinding Google reviews in tools/az-reviews.json, same card markup and carousel.
  *  9. OEM strip: manufacturer names as text instead of logos, as on lagrinding.com.
- * Steps run in the order 1-4, 7, 8, 5, 6, 9: the text swap runs before the verbatim Arizona blocks are inserted.
+ * 10. Shop by OEM grid: same, name-only cards like lagrinding.com's #shop-by-oem.
+ * Steps run in the order 1-4, 7, 8, 5, 6, 9, 10: the text swap runs before the verbatim Arizona blocks are inserted.
  * Every step throws if what it edits is not found exactly as expected. CHANGES.md documents each one.
  */
 import { readFile, writeFile } from "node:fs/promises";
@@ -128,5 +129,23 @@ replaceExactly('<img src="https://lagrinding.com/wp-content/uploads/2022/02/ftr-
   replaceExactly("</head>", "<style>.r26-oem:hover, .r26-oem:focus-visible { color: #0b0f14 !important; }</style>\n</head>", 1);
 }
 
+// 10. Shop by OEM grid: name-only cards, no logos, styled like lagrinding.com's #shop-by-oem
+//     (22px Barlow Condensed 700, centered; 100px tall on desktop, 88px below 1200px).
+{
+  const CARD_FROM = "padding: 20px 16px 18px; color: #1d1f20; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 4px; min-height: 146px; justify-content: flex-start";
+  const CARD_TO = "padding: 18px 14px; color: #0B2A4A; display: flex; flex-direction: column; align-items: center; text-align: center; min-height: 100px; justify-content: center";
+  const NAME_FROM = "font-family: 'Barlow Condensed', sans-serif; font-weight: 600; text-transform: uppercase; font-size: 18px; line-height: 1.08; color: #0B2A4A";
+  const NAME_TO = "font-family: 'Barlow Condensed', sans-serif; font-weight: 700; text-transform: uppercase; font-size: 22px; letter-spacing: 0.03em; line-height: 1.08; color: #0B2A4A; overflow-wrap: anywhere";
+  let n = 0;
+  html = html.replace(/(<a [^>]*class="brand-card[^"]*" style=")([^"]*)(">)\s*<span style="width: 100%; height: 56px;[^"]*">\s*<img [^>]*>\s*<\/span>\s*<span style="([^"]*)">/g,
+    (_, open, card, close, name) => {
+      n++;
+      if (!card.endsWith(CARD_FROM) || name !== NAME_FROM) throw new Error("arizona: unexpected Shop by OEM card style");
+      return `${open}${card.replace(CARD_FROM, CARD_TO)}${close}\n            <span style="${NAME_TO}">`;
+    });
+  if (n !== 17) throw new Error(`arizona: expected 17 Shop by OEM cards, found ${n}`);
+  replaceExactly("</head>", "<style>@media (max-width: 1199px) { #page #shop-by-oem .brand-card { min-height: 88px !important; padding: 18px 14px !important; } #page #shop-by-oem .brand-card > span:first-child { height: auto !important; } }</style>\n</head>", 1);
+}
+
 await writeFile(PAGE, html);
-console.log("arizona: slide 06 removed, about/catalog/badge updated, Arizona blocks in place, OEM names as text");
+console.log("arizona: slide 06 removed, about/catalog/badge updated, Arizona blocks in place, OEM names as text (strip + Shop by OEM)");
