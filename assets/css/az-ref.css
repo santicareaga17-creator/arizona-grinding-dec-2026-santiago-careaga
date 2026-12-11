@@ -1,0 +1,93 @@
+/* Extracted from https://lagrinding.com/arizona-grinding/ (section.service-section, section.location-map-arizona-section). */
+.az-ref { font-family: Barlow, sans-serif; font-size: 16px; font-weight: 400; color: rgb(33, 37, 41); letter-spacing: normal; -webkit-font-smoothing: auto; line-height: 1.5; text-align: left; }
+.az-ref *, .az-ref *::before, .az-ref *::after { all: revert; }
+/* The reset drops presentational attributes; restore the iframe's width="100%" frameborder="0". */
+.az-ref iframe { width: 100%; border: 0; }
+.az-ref *, .az-ref ::after, .az-ref ::before { box-sizing: border-box; }
+.az-ref section { display: block; }
+.az-ref h2, .az-ref h3 { margin-top: 0px; margin-bottom: 0.5rem; }
+.az-ref p { margin-top: 0px; margin-bottom: 1rem; }
+.az-ref a { color: rgb(236, 82, 56); background-color: transparent; }
+.az-ref a:hover { color: rgb(197, 44, 19); text-decoration: underline; }
+.az-ref img { border-style: none; }
+.az-ref img { vertical-align: middle; }
+.az-ref .container { width: 100%; padding-right: 15px; padding-left: 15px; margin-right: auto; margin-left: auto; }
+@media (min-width: 576px) {
+.az-ref .container { max-width: 540px; }
+}
+@media (min-width: 768px) {
+.az-ref .container { max-width: 720px; }
+}
+@media (min-width: 992px) {
+.az-ref .container { max-width: 960px; }
+}
+@media (min-width: 1200px) {
+.az-ref .container { max-width: 1140px; }
+}
+@media (min-width: 1600px) {
+.az-ref .container { max-width: 1440px; }
+}
+.az-ref .row { display: flex; flex-wrap: wrap; margin-right: -15px; margin-left: -15px; }
+.az-ref .col-md-5, .az-ref .col-md-6, .az-ref .col-md-7 { position: relative; width: 100%; padding-right: 15px; padding-left: 15px; }
+@media (min-width: 768px) {
+.az-ref .col-md-5 { flex: 0 0 41.6667%; max-width: 41.6667%; }
+.az-ref .col-md-6 { flex: 0 0 50%; max-width: 50%; }
+.az-ref .col-md-7 { flex: 0 0 58.3333%; max-width: 58.3333%; }
+}
+.az-ref .d-flex { display: flex !important; }
+.az-ref .justify-content-center { justify-content: center !important; }
+.az-ref .align-items-center { align-items: center !important; }
+.az-ref .mb-4 { margin-bottom: 1.5rem !important; }
+.az-ref .mb-5 { margin-bottom: 3rem !important; }
+@media (min-width: 768px) {
+.az-ref .mb-md-0 { margin-bottom: 0px !important; }
+}
+.az-ref img { max-width: 100%; height: auto; }
+.az-ref a { transition: 0.3s ease-in-out; text-decoration: none; }
+@media (prefers-reduced-motion: reduce) {
+.az-ref a { transition: none; }
+}
+.az-ref a:hover { text-decoration: none; }
+.az-ref a i { transition: 0.3s ease-in-out; }
+@media (prefers-reduced-motion: reduce) {
+.az-ref a i { transition: none; }
+}
+.az-ref .btn-site { display: inline-block; background: transparent; border-bottom: 10px solid rgb(236, 82, 56); color: rgb(255, 255, 255); font-weight: 700; font-size: 18px; line-height: 45px; width: 240px; position: relative; text-transform: capitalize; text-align: left; }
+.az-ref .btn-site i { position: absolute; right: 0px; top: 15px; color: rgb(255, 255, 255); font-size: 15px; }
+.az-ref .btn-site:hover { text-decoration: none; color: rgb(236, 82, 56); border-bottom: 10px solid rgb(255, 255, 255); }
+.az-ref .btn-site:hover i { color: rgb(236, 82, 56); }
+.az-ref .map-side { padding: 0px; }
+.az-ref .map-side iframe { height: 400px; }
+@media (min-width: 992px) {
+.az-ref .map-side iframe { height: 450px; }
+}
+@media (min-width: 1600px) {
+.az-ref .map-side iframe { height: 500px; }
+}
+.az-ref .location-map-arizona-section { padding-bottom: 50px; }
+.az-ref .service-section { background: url("../uploads/az-ref/img/lag-service-bg.jpg") 0% 0% / cover; padding: 100px 0px; }
+.az-ref .service-section h3 { margin-bottom: 15px; font-size: 20px; font-weight: 500; }
+@media (min-width: 1200px) {
+.az-ref .service-section h3 { margin-bottom: 30px; font-size: 32px; }
+}
+.az-ref .service-section h3 span { color: rgb(236, 82, 56); font-weight: 700; }
+.az-ref .service-section p { font-size: 18px; line-height: 1.5; margin-bottom: 50px; }
+.az-ref .service-section a.btn-site, .az-ref .service-section a.btn-site i { color: rgb(0, 0, 0); }
+.az-ref .service-section a.btn-site:hover { color: rgb(236, 82, 56); border-bottom: 10px solid rgb(0, 0, 0); }
+.az-ref .service-section a.btn-site:hover i { color: rgb(236, 82, 56); }
+.az-ref .service-section .img-side { text-align: center; }
+@media (min-width: 992px) {
+.az-ref .service-section { padding: 150px 0px; }
+.az-ref .service-section h3 { font-size: 40px; margin-bottom: 35px; }
+}
+@media (min-width: 1600px) {
+.az-ref .service-section { padding: 180px 0px; }
+.az-ref .service-section h3 { font-size: 46px; margin-bottom: 48px; }
+}
+.az-ref .page-id-697 .service-section { padding: 35px 0px 100px; }
+.az-ref .fas { -webkit-font-smoothing: antialiased; display: inline-block; font-style: normal; font-variant: normal; text-rendering: auto; line-height: 1; }
+.az-ref .fas { font-weight: 900; }
+.az-ref .fas { }
+
+/* Requested spacing: white space above the map block (desktop and mobile). */
+.az-ref .location-map-arizona-section { padding-top: 60px; }

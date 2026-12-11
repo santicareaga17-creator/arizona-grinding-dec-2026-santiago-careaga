@@ -1,0 +1,226 @@
+/*
+ * Desktop-only corrections, on top of the design handoff.
+ *
+ * EVERY rule in this file lives inside `@media (min-width: 1024px)` — the range in
+ * which the desktop layout is active. Below that the handoff's own tablet rules take
+ * over (and hide the element this file corrects), so nothing here can reach the tablet
+ * or mobile layouts, which are signed off separately.
+ *
+ * Loaded after page.css, so plain specificity is usually enough; the handoff sets this
+ * geometry inline, so `!important` is needed to reach it.
+ */
+
+@media (min-width: 1024px) {
+
+  /* ---------------------------------------------------------------- *
+   * ABOUT US — the navy wedge keeps its shape at every width
+   * ---------------------------------------------------------------- */
+
+  /* The About Us section scales with the viewport: it is `aspect-ratio: 1897 / 840`
+   * with `container-type: inline-size`, so at any width it is a clean scale of its
+   * artboard. The navy wedge inside it, however, is positioned and sized in fixed
+   * pixels — left 555, top 172, width 953, height 551 — so it does NOT scale, and its
+   * size relative to the section changes with every resize:
+   *
+   *     viewport   wedge spans          result
+   *     1280       43.4%–117.8%         floods the section, diagonal far too steep
+   *     1440       38.8%–105.3%         correct: bleeds just past the right and bottom
+   *     1897       29.3%–79.5%          floats mid-section, badges land outside it
+   *
+   * The wedge is designed to bleed off the right and bottom edges — that bleed is what
+   * makes it read as a corner wedge rather than a floating rectangle — so the fix is
+   * not to scale it to the artboard, which would pull it inside the section and break
+   * it the way 1897 does. Instead the geometry is frozen as percentages of the section
+   * at the width where it is right (1440), which the fixed-aspect section then carries
+   * to every other width unchanged: the same 5.3% bleed to the right, the same 14%
+   * below, the same diagonal, the badges always sitting on navy.
+   *
+   * The clip-path is already in percentages, so it follows the element exactly. */
+  #page .about-wedge {
+    /* 38.757% is where the handoff puts it (555 / 1432). At that position the navy's
+     * leftmost tip lands at 39.9%, while the OEM logo grid's right-hand column runs to
+     * 42.2% — so the Carlton logo sat on navy, by 73px at 1440. Stepping the wedge to
+     * 43% puts the tip at 44.1%, clear of every element in the copy column with room to
+     * spare, and takes a little navy off the top of the diagonal at the same time.
+     * Measured against the headline, the OEM heading, the brand list and all eight
+     * logos: the intrusion is zero from 42% onwards. */
+    left: 43% !important;
+    width: 66.5503% !important;   /* 953 / 1432 */
+    top: 27.1293% !important;     /* 172 / 634  */
+    height: 86.9085% !important;  /* 551 / 634  */
+  }
+
+  /* The badges are anchored to the section's right edge with a fixed 17.4px, which
+   * drifts out of proportion for the same reason. */
+  #page .about-badges {
+    right: 1.2151% !important;    /* 17.4 / 1432 */
+  }
+
+  /* The badge type and icons scale with `cqw`, but their clamps top out at 82px and
+   * 30px — reached at roughly 1950px and 2110px wide. Past those points the wedge keeps
+   * growing while its contents do not, so the block looks increasingly empty on large
+   * monitors. Raising the ceilings keeps the scaling continuous to ~2560px and changes
+   * nothing below ~1950px, where the clamps were never at their limit. */
+  #page .about-badges svg {
+    width: clamp(46px, 4.2cqw, 110px) !important;
+    height: clamp(46px, 4.2cqw, 110px) !important;
+  }
+  #page .about-badges span {
+    font-size: clamp(17px, 1.42cqw, 40px) !important;
+  }
+
+  /*
+   * The distributor strip becomes a two-slide rotator on desktop (site.js sets
+   * data-group every 10s). Both groups are placed into the same 9x2 area rather
+   * than wrapped in slide elements: the handoff's own tablet and mobile rules are
+   * written against `#page .logos > div`, and a wrapper would put a node between
+   * them and the cells. Nothing here changes a cell, only where it sits and
+   * whether it is showing.
+   *
+   * Every rule is gated on [data-group], so with site.js absent the strip renders
+   * exactly as it did before — all 33 cells, auto-placed, four rows.
+   *
+   * Eighteen cells fill 9x2 and fifteen fill 9x2 less three, so the section is the
+   * same height in both states and nothing shifts as they cross-fade.
+   */
+  #page .logos[data-group] > div:nth-child(1),
+  #page .logos[data-group] > div:nth-child(19) {
+    grid-area: 1 / 1;
+  }
+  #page .logos[data-group] > div:nth-child(2),
+  #page .logos[data-group] > div:nth-child(20) {
+    grid-area: 1 / 2;
+  }
+  #page .logos[data-group] > div:nth-child(3),
+  #page .logos[data-group] > div:nth-child(21) {
+    grid-area: 1 / 3;
+  }
+  #page .logos[data-group] > div:nth-child(4),
+  #page .logos[data-group] > div:nth-child(22) {
+    grid-area: 1 / 4;
+  }
+  #page .logos[data-group] > div:nth-child(5),
+  #page .logos[data-group] > div:nth-child(23) {
+    grid-area: 1 / 5;
+  }
+  #page .logos[data-group] > div:nth-child(6),
+  #page .logos[data-group] > div:nth-child(24) {
+    grid-area: 1 / 6;
+  }
+  #page .logos[data-group] > div:nth-child(7),
+  #page .logos[data-group] > div:nth-child(25) {
+    grid-area: 1 / 7;
+  }
+  #page .logos[data-group] > div:nth-child(8),
+  #page .logos[data-group] > div:nth-child(26) {
+    grid-area: 1 / 8;
+  }
+  #page .logos[data-group] > div:nth-child(9),
+  #page .logos[data-group] > div:nth-child(27) {
+    grid-area: 1 / 9;
+  }
+  #page .logos[data-group] > div:nth-child(10),
+  #page .logos[data-group] > div:nth-child(28) {
+    grid-area: 2 / 1;
+  }
+  #page .logos[data-group] > div:nth-child(11),
+  #page .logos[data-group] > div:nth-child(29) {
+    grid-area: 2 / 2;
+  }
+  #page .logos[data-group] > div:nth-child(12),
+  #page .logos[data-group] > div:nth-child(30) {
+    grid-area: 2 / 3;
+  }
+  #page .logos[data-group] > div:nth-child(13),
+  #page .logos[data-group] > div:nth-child(31) {
+    grid-area: 2 / 4;
+  }
+  #page .logos[data-group] > div:nth-child(14),
+  #page .logos[data-group] > div:nth-child(32) {
+    grid-area: 2 / 5;
+  }
+  #page .logos[data-group] > div:nth-child(15),
+  #page .logos[data-group] > div:nth-child(33) {
+    grid-area: 2 / 6;
+  }
+  #page .logos[data-group] > div:nth-child(16) {
+    grid-area: 2 / 7;
+  }
+  #page .logos[data-group] > div:nth-child(17) {
+    grid-area: 2 / 8;
+  }
+  #page .logos[data-group] > div:nth-child(18) {
+    grid-area: 2 / 9;
+  }
+
+  #page .logos[data-group] > div {
+    transition: opacity 0.55s ease, transform 0.55s ease, visibility 0s linear 0s;
+  }
+  /* The group that is off stage: faded, shifted sideways, and untabbable. The
+   * visibility delay holds it on screen for the length of its own fade. */
+  #page .logos[data-group="0"] > div:nth-child(n + 19),
+  #page .logos[data-group="1"] > div:nth-child(-n + 18) {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition-delay: 0s, 0s, 0.55s;
+  }
+  #page .logos[data-group="0"] > div:nth-child(n + 19) {
+    transform: translateX(26px);
+  }
+  #page .logos[data-group="1"] > div:nth-child(-n + 18) {
+    transform: translateX(-26px);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    #page .logos[data-group] > div {
+      transition-duration: 0.01s;
+      transform: none;
+    }
+  }
+
+  /*
+   * The "Leave a Google Review" button sits right on desktop, under the carousel's
+   * own arrows and flush with them. It shares the section's 1360px container, so
+   * flex-end puts its right edge on the same line the arrows end on.
+   *
+   * Desktop only: on a phone the button spans the column and centring is the only
+   * thing that reads, which is what it keeps below 1024px.
+   */
+  #page .gbp-cta-row {
+    justify-content: flex-end !important;
+  }
+
+  /*
+   * Hero carousel, desktop only.
+   *
+   * The slides were drawn at 700px under a 149px header, which puts the row of
+   * Quote / Pickup / Pay / Credit buttons at 849px — 81px below the fold of a
+   * 1366x768 screen, so the main calls to action were never visible without
+   * scrolling. The headline at 124px is also what makes the slides read as
+   * over-zoomed.
+   *
+   * Four small changes, no structure touched: the hero loses 80px, the headline
+   * drops about 16% at each of the design's two sizes, and the content and button
+   * row tighten their offsets to match. Everything stays bottom-anchored, so the
+   * counter, arrows and buttons land in the same place on all five slides, which
+   * is what makes them feel like one set.
+   */
+  .r26-desk .r26-slide {
+    height: 620px !important;
+  }
+  .r26-desk .r26-slide > div[style*="bottom: 150px"] {
+    bottom: 132px !important;
+  }
+  .r26-desk .r26-slide [style*="padding-bottom: 36px"] {
+    padding-bottom: 26px !important;
+  }
+  /* The design gives the headline two sizes — 124px, and 84px on the first slide.
+     Both come down by the same proportion so their relationship is unchanged. */
+  .r26-desk .r26-slide h1[style*="font-size: 124px"] {
+    font-size: 104px !important;
+  }
+  .r26-desk .r26-slide h1[style*="font-size: 84px"] {
+    font-size: 72px !important;
+  }
+}

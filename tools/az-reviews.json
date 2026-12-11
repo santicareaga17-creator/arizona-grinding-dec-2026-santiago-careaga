@@ -1,0 +1,52 @@
+{
+  "_source": "Arizona Grinding Co Google reviews, transcribed verbatim from the user's screenshots (2026-12-11). 'yearsAgo' is what Google showed then. 'link' ties each review to a real lagrinding.com product or service page.",
+  "reviews": [
+    {
+      "name": "Dexter Jr. T-D", "yearsAgo": 6, "avatar": { "letter": "D", "color": "#7b8794" },
+      "paragraphs": [
+        "Never used their services, but the customer service is Outstanding!",
+        "I spoke with Gavin about a pocket knife sharpening and he attempted to my needs without being a customer.",
+        "He literally promised, than called me back to recommend another business to assist me...what a refreshing experience considering how normal social graces have changed!!!",
+        "Thank you again Gavin!",
+        "Sincerely,",
+        "Dexter"
+      ],
+      "link": { "href": "https://lagrinding.com/sharpening/", "img": "assets/uploads/lag-home-sharpening.webp", "label": "Industrial sharpening services" }
+    },
+    {
+      "name": "gmgearhead7419", "yearsAgo": 7, "avatar": { "letter": "g", "color": "#78909c" },
+      "paragraphs": ["I’m very happy to be a customer at AZ Grinding Co. They take care of all my companies brush chipper knives. They do a great job and have a very nice facility. Purchasing new knives or having them sharpened is always easy and convenient. Thanks AZ Grinding Co."],
+      "link": { "href": "https://lagrinding.com/product/vermeer-model-bc1000-compatible-brush-chipper-knife/", "img": "https://lagrinding.com/wp-content/uploads/2025/10/BC401182-PC_SET-600x600.jpg", "label": "Vermeer Model BC1000 Compatible Brush Chipper Knife" }
+    },
+    {
+      "name": "Jonas Amenta", "yearsAgo": 4, "avatar": { "letter": "J", "color": "#5d4037" },
+      "paragraphs": ["Arizona Grinding handles all my brush chipper knife sharpening for the Bandit, and Vermeer chippers. Excellent customer service, and rapid return time on sharpened knifes. Thank you Gavin!"],
+      "link": { "href": "https://lagrinding.com/product/bandit-model-990xp-oem-912-3001-47-compatible-brush-chipper-knife-kit/", "img": "https://lagrinding.com/wp-content/uploads/2026/05/BC401114_KIT-600x600.webp", "label": "Bandit Model 990XP OEM# 912-3001-47 Compatible Brush Chipper Knife Kit" }
+    },
+    {
+      "name": "Steven Lendrum", "yearsAgo": 7, "avatar": { "letter": "S", "color": "#7b8794" },
+      "paragraphs": ["It’s who my company amongst many others around Phoenix use. Gavin and his team are friendly, assertive and always willing to go the extra mile to satisfy the customers needs."],
+      "link": { "href": "https://lagrinding.com/product/vermeer-model-bc1200xl-compatible-brush-chipper-knife-kit/", "img": "https://lagrinding.com/wp-content/uploads/2025/10/BC401112-PC_KIT-600x600.jpg", "label": "Vermeer Model BC1200XL Compatible Brush Chipper Knife Kit" }
+    },
+    {
+      "name": "Dave Michelson", "yearsAgo": 6, "avatar": { "letter": "D", "color": "#5d4037" },
+      "paragraphs": ["UPS sent package to wrong address and wouldn’t forward to my address so Gavin paid the extra shipping charge and spent time tracking the package down also my chopper blades were badly chipped and now they look like new"],
+      "link": { "href": "https://lagrinding.com/product/bandit-model-65xp-gen-2-compatible-brush-chipper-knife-kit/", "img": "https://lagrinding.com/wp-content/uploads/2025/10/BC401182-PC_KIT-600x600.jpg", "label": "Bandit Model 65XP Gen 2 Compatible Brush Chipper Knife Kit" }
+    },
+    {
+      "name": "Joseph Hunkele", "yearsAgo": 5, "avatar": { "letter": "J", "color": "#00796b" },
+      "paragraphs": ["Very happy with the sharpening of my slicing machine blade. Professionally done. Cuts like new."],
+      "link": { "href": "https://lagrinding.com/sharpening/", "img": "assets/uploads/lag-home-sharpening.webp", "label": "Industrial sharpening services" }
+    },
+    {
+      "name": "Rick Schwartz", "yearsAgo": 5, "avatar": { "letter": "R", "color": "#7b8794" },
+      "paragraphs": ["Quick, friendly and offer a great blade sharpening service."],
+      "link": { "href": "https://lagrinding.com/sharpening/", "img": "assets/uploads/lag-home-sharpening.webp", "label": "Industrial sharpening services" }
+    },
+    {
+      "name": "Dallas Troy", "yearsAgo": 6, "avatar": { "letter": "D", "color": "#455a64" },
+      "paragraphs": ["Hands down the best grinding company in the valley!"],
+      "link": { "href": "https://lagrinding.com/product/rayco-2933t-threaded-angled/", "img": "https://lagrinding.com/wp-content/uploads/2025/07/MK142165-50-PACK--600x600.jpg", "label": "RAYCO 2933T-THREADED/ANGLED" }
+    }
+  ]
+}

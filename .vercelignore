@@ -1,0 +1,8 @@
+# Documentation and reference material: not part of the deployed site.
+docs/
+previous-images/
+new-images/
+functional-html/
+tools/functional-html/
+tools/arizona-blocks/
+CHANGES.md
