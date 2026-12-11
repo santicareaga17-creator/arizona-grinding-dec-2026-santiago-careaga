@@ -31,6 +31,7 @@ All of them apply to **desktop and mobile**.
 | 6 | Footer | Logo → **Arizona Grinding logo in white**, same size | [→](CHANGES.md#6-footer-logo) |
 | 7 | Whole page | Every "L.A. Grinding" text → "Arizona Grinding" (table of every occurrence) | [→](CHANGES.md#7-every-la-grinding-text-changed-to-arizona-grinding) |
 | 8 | Reviews | Reviews replaced by the 8 Arizona Grinding Google reviews, verbatim, each linked to a real product or service | [→](CHANGES.md#8-google-reviews-replaced-with-arizona-grindings-reviews) |
+| 9 | OEM Compatible strip | Manufacturer **logos → names in text**, same as on lagrinding.com | [→](CHANGES.md#9-oem-compatible-strip-logos--manufacturer-names) |
 
 ## Before / after (desktop)
 
@@ -41,6 +42,7 @@ All of them apply to **desktop and mobile**.
 | ![Shop by Category before](previous-images/screenshots/07-shop-by-category-catalog-card-desktop.png) | ![Shop by Category after](new-images/screenshots/07-shop-by-category-catalog-card-desktop.png) |
 | ![3 Locations before](previous-images/screenshots/08-locations-section-desktop.png) | ![Arizona blocks after](new-images/screenshots/08-locations-section-desktop.png) |
 | ![Reviews before](previous-images/screenshots/09-reviews-desktop.png) | ![Reviews after](new-images/screenshots/09-reviews-desktop.png) |
+| ![OEM strip before](previous-images/screenshots/11-oem-strip-desktop.png) | ![OEM strip after](new-images/screenshots/11-oem-strip-desktop.png) |
 | ![Footer before](previous-images/screenshots/10-footer-desktop.png) | ![Footer after](new-images/screenshots/10-footer-desktop.png) |
 
 The mobile screenshots are in the same folders, ending in `-mobile.png`, and in [CHANGES.md](CHANGES.md).
@@ -61,7 +63,7 @@ The mobile screenshots are in the same folders, ending in `-mobile.png`, and in 
 ├── tools/
 │   ├── build.mjs           ← builds the original homepage into dist/
 │   ├── visit-az.mjs        ← change 1: hero slide 05
-│   ├── arizona.mjs         ← changes 2 to 8, one numbered step each
+│   ├── arizona.mjs         ← changes 2 to 9, one numbered step each
 │   ├── az-reviews.json     ← the 8 Google reviews and the product each one links to
 │   ├── az-ref.html         ← the two blocks copied from /arizona-grinding/
 │   ├── arizona-blocks/     ← how those blocks and their CSS were extracted

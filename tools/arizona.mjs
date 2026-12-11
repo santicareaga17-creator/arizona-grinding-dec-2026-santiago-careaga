@@ -9,7 +9,8 @@
  *  6. Footer logo -> white Arizona Grinding logo (2x file shown at the same 178px width).
  *  7. Visible "L.A. Grinding" texts -> "Arizona Grinding" (customer reviews and the Arizona blocks keep theirs).
  *  8. Review cards -> the Arizona Grinding Google reviews in tools/az-reviews.json, same card markup and carousel.
- * Steps run in the order 1-4, 7, 8, 5, 6: the text swap runs before the verbatim Arizona blocks are inserted.
+ *  9. OEM strip: manufacturer names as text instead of logos, as on lagrinding.com.
+ * Steps run in the order 1-4, 7, 8, 5, 6, 9: the text swap runs before the verbatim Arizona blocks are inserted.
  * Every step throws if what it edits is not found exactly as expected. CHANGES.md documents each one.
  */
 import { readFile, writeFile } from "node:fs/promises";
@@ -107,5 +108,25 @@ replaceExactly('<link rel="stylesheet" href="assets/css/site.css">', '<link rel=
 replaceExactly('<img src="https://lagrinding.com/wp-content/uploads/2022/02/ftr-logo.png" alt="L.A. Grinding" style="display: block; width: 178px; height: auto">',
   '<img src="assets/uploads/az-ref/arizona-grinding-logo-white.png" alt="Arizona Grinding" style="display: block; width: 178px; height: auto">', 1);
 
+// 9. OEM strip: manufacturer names as text instead of logos, styled like lagrinding.com's strip
+//    (desktop: 8 cells, 130px tall; phone: 2 columns, 70px tall).
+{
+  const TEXT = "color: rgba(255,255,255,0.85); font-family: 'Barlow Condensed', sans-serif; font-size: 20px; font-weight: 700; letter-spacing: 0.04em; line-height: 1.1; text-align: center; text-decoration: none; text-transform: uppercase";
+  let n = 0;
+  html = html.replace(/<a class="r26-oem" ([^>]*?) style="([^"]*)"><img src="[^"]*" alt="([^"]+)"[^>]*><\/a>/g, (_, attrs, style, name) => {
+    n++;
+    const cell = style.includes("height: 64px; padding: 8px")
+      ? style.replace("height: 64px; padding: 8px", "min-height: 70px; padding: 16px 12px")
+      : style.replace("padding: 18px 14px", "min-height: 130px; padding: 18px 10px");
+    if (cell === style) throw new Error(`arizona: unexpected OEM cell style for ${name}`);
+    return `<a class="r26-oem" ${attrs} style="${cell}; ${TEXT}">${name}</a>`;
+  });
+  if (n !== 16) throw new Error(`arizona: expected 16 OEM cells (8 desktop + 8 phone), found ${n}`);
+  replaceExactly('<div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)) !important; gap: 1px !important; background: rgba(255,255,255,0.14)">',
+    '<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 1px !important; background: rgba(255,255,255,0.14)">', 1);
+  // The cell still turns white on hover, so the name turns dark to stay readable.
+  replaceExactly("</head>", "<style>.r26-oem:hover, .r26-oem:focus-visible { color: #0b0f14 !important; }</style>\n</head>", 1);
+}
+
 await writeFile(PAGE, html);
-console.log("arizona: slide 06 removed, about/catalog/badge updated, Arizona blocks in place");
+console.log("arizona: slide 06 removed, about/catalog/badge updated, Arizona blocks in place, OEM names as text");
